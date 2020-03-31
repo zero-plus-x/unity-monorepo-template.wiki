@@ -196,7 +196,9 @@ Add and commit `.lfsconfig` to the root of your Git repository
 ```sh
 [lfs]
     url = "http://localhost:8080/api/my-org/my-project"
-
+```
+It is also recommended to apply the following changes to the config
+```sh
     # Increase the number of worker threads
     git config --global lfs.concurrenttransfers 64
     
