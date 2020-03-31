@@ -174,34 +174,3 @@ Change your remotes’ protocols to ssh, so you will not need to use git’s cre
     GIT_TRACE=1 git lfs <cmd>
     git lfs logs last
 ```
-
-## Rudolfs
-
-[jasonwhite/rudolfs](https://github.com/jasonwhite/rudolfs)
-```sh
-    # Run server
-    docker run --rm \
-    --name lfs \
-    -p 8080:8080 \
-    -v ${LFS_CACHE_PATH}:/data \
-    -e AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID} \
-    -e AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY} \
-    -e AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION} \
-    psxcode/rudolfs \
-    --cache-dir=/data \
-    --s3-bucket=${LFS_BUCKET_NAME} \
-    --max-cache-size=${LFS_MAX_CACHE_SIZE}GB
-```
-Add and commit `.lfsconfig` to the root of your Git repository
-```sh
-[lfs]
-    url = "http://localhost:8080/api/my-org/my-project"
-```
-It is also recommended to apply the following changes to the config
-```sh
-    # Increase the number of worker threads
-    git config --global lfs.concurrenttransfers 64
-    
-    # Use a global LFS cache to make re-cloning faster
-    git config --global lfs.storage ~/.cache/lfs
-```
