@@ -1,5 +1,3 @@
-# Assembly Definitions
-
 By default, Unity compiles almost all Project scripts into the `Assembly-CSharp.dll` managed assembly. Unity must then recompile every script in the entire Project when you change any script.
 
 When you create an **Assembly Definition Asset** in a folder, Unity compiles a separate managed assembly from all the scripts in that folder.
