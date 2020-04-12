@@ -10,13 +10,13 @@ Go to **Edit > Project Settings > Editor**
 Unity ships with special Git-compatible merge tool - SmartMerge
 Add the following to **git-config**
 ```txt
-    [mergetool "unityyamlmerge"]
+[mergetool "unityyamlmerge"]
     cmd = <PATH_TO_EXECUTABLE> merge -p "$BASE" "$REMOTE" "$LOCAL" "$MERGED"
     trustExitCode = false
     keepTemporaries = true
     keepBackup = false
      
-    [merge]
+[merge]
     tool = unityyamlmerge
 ```
 On macOS:
@@ -33,22 +33,22 @@ $ git mergetool
 ```
 For example:
 ```sh
-    $ git merge feature1
-    Auto-merging Assets/Scenes/GameOver.unity
-    CONFLICT (content): Merge conflict in Assets/Scenes/GameOver.unity
-    Automatic merge failed; fix conflicts and then commit the result.
+$ git merge feature1
+Auto-merging Assets/Scenes/GameOver.unity
+CONFLICT (content): Merge conflict in Assets/Scenes/GameOver.unity
+Automatic merge failed; fix conflicts and then commit the result.
      
-    $ git mergetool
-    Merging:
-    Assets/Scenes/GameOver.unity
+$ git mergetool
+Merging:
+Assets/Scenes/GameOver.unity
      
-    Normal merge conflict for 'Assets/Scenes/GameOver.unity':
-      {local}: modified file
-      {remote}: modified file
-    Conflicts:
-    Conflict handling:
-    Assets/Scenes/GameOver.unity seems unchanged.
-    Was the merge successful [y/n]? y
+Normal merge conflict for 'Assets/Scenes/GameOver.unity':
+  {local}: modified file
+  {remote}: modified file
+Conflicts:
+Conflict handling:
+Assets/Scenes/GameOver.unity seems unchanged.
+Was the merge successful [y/n]? y
 ```
 Note, Git sometimes thinks that a file is unchanged when in fact the conflicts have been resolved successfully.
 To test, try opening the conflicted file in Unity.
