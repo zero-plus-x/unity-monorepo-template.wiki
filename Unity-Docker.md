@@ -20,7 +20,7 @@ Examples:
 - gableroux/unity3d:2020.1.0b5-windows
 - gableroux/unity3d:2019.3.9f1
 
-## Manual License
+## Manual License Activation
 
 Unity supports manual offline activation
 
@@ -57,7 +57,7 @@ cat "${UNITY_LICENSE_FILE}" | tr -d '\r' > /root/.local/share/unity3d/Unity/Unit
 
 ## Running tests from command line
 
-- After you activated Unity
+- After Unity has been activated
 
 ```sh
 # TEST_PLATFORM should be 'editmode' or 'playmode'
